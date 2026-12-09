@@ -1,0 +1,241 @@
+{
+  "id": "root",
+  "type": "row",
+  "title": "orch",
+  "titlebar": "none",
+  "traffic_lights": [
+    14,
+    15
+  ],
+  "background": "canvas",
+  "font_size": 12.5,
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "children": [
+    {
+      "id": "rail-col",
+      "type": "column",
+      "size": {
+        "px": 272
+      },
+      "min": 220,
+      "max": 380,
+      "background": "chrome",
+      "resizable": false,
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "size": {
+            "px": 50
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "orch",
+            "props": {
+              "role": "brand"
+            }
+          }
+        },
+        {
+          "id": "rail",
+          "type": "block",
+          "content": {
+            "mod": "orch",
+            "props": {
+              "role": "rail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "resizable": false,
+      "children": [
+        {
+          "id": "header",
+          "type": "block",
+          "size": {
+            "px": 50
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "orch",
+            "props": {
+              "role": "header"
+            }
+          }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "padding": [
+            0,
+            8
+          ],
+          "gap": 8,
+          "children": [
+            {
+              "id": "main-stack",
+              "type": "stack",
+              "active": "main",
+              "min": 520,
+              "children": [
+                {
+                  "id": "main",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "agenthead",
+                      "type": "block",
+                      "size": {
+                        "px": 40
+                      },
+                      "hidden": true,
+                      "content": {
+                        "mod": "orch",
+                        "props": {
+                          "role": "agenthead"
+                        }
+                      }
+                    },
+                    {
+                      "id": "terminal",
+                      "type": "block",
+                      "content": {
+                        "tab": "active",
+                        "pane": {
+                          "background": "background",
+                          "border": {
+                            "width": 1,
+                            "color": "border"
+                          },
+                          "focus": {
+                            "width": 1,
+                            "color": "border"
+                          },
+                          "radius": 8,
+                          "gap": 8,
+                          "lone": true
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "inbox",
+                  "type": "block",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "radius": 8,
+                  "content": {
+                    "mod": "orch",
+                    "props": {
+                      "role": "inbox"
+                    }
+                  }
+                },
+                {
+                  "id": "context",
+                  "type": "block",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "radius": 8,
+                  "content": {
+                    "mod": "orch",
+                    "props": {
+                      "role": "context"
+                    }
+                  }
+                },
+                {
+                  "id": "plan",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "planhead",
+                      "type": "block",
+                      "size": {
+                        "px": 40
+                      },
+                      "content": {
+                        "mod": "orch",
+                        "props": {
+                          "role": "planhead"
+                        }
+                      }
+                    },
+                    {
+                      "id": "plan-view",
+                      "type": "block",
+                      "background": "background",
+                      "border": {
+                        "width": 1,
+                        "color": "border"
+                      },
+                      "radius": 8,
+                      "content": {
+                        "mod": "plan-review"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "side",
+              "type": "column",
+              "size": {
+                "px": 384
+              },
+              "min": 320,
+              "max": 560,
+              "children": [
+                {
+                  "id": "panel",
+                  "type": "block",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "radius": 8,
+                  "content": {
+                    "mod": "orch",
+                    "props": {
+                      "role": "panel"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "foot",
+          "type": "block",
+          "size": {
+            "px": 8
+          },
+          "content": {
+            "mod": "orch",
+            "props": {
+              "role": "spacer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

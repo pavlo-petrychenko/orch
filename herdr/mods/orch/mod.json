@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "orch",
+  "overlay": { "width": 1, "height": 1 },
+  "palette": [
+    { "title": "orch: switch to or from the orch layout", "command": "mod.open", "args": { "name": "orch" }, "words": "orchestrators layout toggle" }
+  ]
+}

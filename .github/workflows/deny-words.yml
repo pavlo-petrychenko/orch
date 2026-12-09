@@ -1,0 +1,23 @@
+name: deny-words
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  deny-words:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for denied words
+        env:
+          DENY_WORDS: ${{ secrets.DENY_WORDS }}
+        run: |
+          if [ -z "$DENY_WORDS" ]; then
+            echo "::warning::DENY_WORDS secret is empty; deny-words check skipped"
+            exit 0
+          fi
+          scripts/deny-words.sh

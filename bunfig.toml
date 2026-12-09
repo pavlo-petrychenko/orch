@@ -1,0 +1,26 @@
+# Coverage is opt-in per run (`bun test --coverage`, as `bun run check` does) so a
+# plain `bun test` stays fast.
+#
+# The threshold is a smoke alarm, not a target: it catches a module landing with no
+# tests at all, and deliberately does not demand a number for every file.
+#
+# `src/testing/` and `src/quality/` are excluded because they are plumbing: the fakes
+# the real tests are built from, and the structural tests that assert on the repo's own
+# shape. `src/cli/main.ts` is the composition root and `src/cli/app.runtime.ts` the
+# non-hook half it imports on demand: they only run in a spawned process, which the
+# in-process coverage cannot see, and the e2e tests cover them. The same holds
+# for `src/gateways/stdio/**`: it reads the real stdin and ends the process.
+#
+# Bun applies the threshold to EACH file, not to the total.
+#
+# NOTE: Bun silently accepts unknown keys in this file, so a typo here enforces
+# nothing at all. Verify a changed value by seeding a file that violates it.
+[test]
+root = "./src"
+# LINES only. Function coverage is not a usable signal: Bun counts a class's implicit
+# constructor as an uncovered function. `functions = 0` is written explicitly because
+# OMITTING a key does not mean "don't check it", it means Bun applies a strict default.
+coverageThreshold = { lines = 0.8, functions = 0 }
+coverageSkipTestFiles = true
+coverageReporter = ["text"]
+coveragePathIgnorePatterns = ["src/testing/**", "src/quality/**", "src/cli/main.ts", "src/cli/app.runtime.ts", "src/gateways/stdio/**"]

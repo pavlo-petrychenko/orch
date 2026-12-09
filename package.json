@@ -1,0 +1,40 @@
+{
+  "name": "orch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orchestrator supervisor for Claude Code sessions: state, wakes and an event queue",
+  "license": "MIT",
+  "homepage": "https://github.com/pavlo-petrychenko/orch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pavlo-petrychenko/orch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pavlo-petrychenko/orch/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/cli/main.ts --compile --bytecode --format esm --outfile dist/orch",
+    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun test --coverage",
+    "fmt": "bun ./node_modules/.bin/oxfmt src tools",
+    "fmt:check": "bun ./node_modules/.bin/oxfmt --check src tools",
+    "lint": "bun ./node_modules/.bin/oxlint src tools",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "smol-toml": "1.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.97.0",
+    "@types/bun": "1.4.5",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.3.14"
+  }
+}

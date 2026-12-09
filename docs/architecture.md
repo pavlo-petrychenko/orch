@@ -64,6 +64,10 @@ At most 10 files per folder, tests not counted.
 message orch sent and the event or orchestrator it is about, so a reply to it needs no id.
 It is not a projection: the log does not know Telegram's ids, so a rebuild leaves it alone.
 
+`0014_personId.sql` rewrites the person's legacy id to `person` in the `queue_events`
+answer, resolution and Ask thread columns. The log keeps the legacy id; its readers map
+it to `person`, so a rebuild gives the same rows.
+
 `0002_projections.sql` adds the projections the journal writes: `orchestrators`,
 `agents`, `wakes` (unique per `(entity, entity_version)`), `wake_chains`,
 `terminal_rest`, and `outbox.dropped_at`.

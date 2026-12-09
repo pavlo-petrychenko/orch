@@ -168,3 +168,106 @@ describe("0009_personPrompt", () => {
     ).toEqual([{ person_active_until: null, person_prompt_at: null }]);
   });
 });
+
+function seedQueueEvent(
+  database: ReturnType<typeof makeSqliteMemory>,
+  id: string,
+  columns: { answer: unknown; resolution: unknown; asks: unknown },
+): void {
+  database.run(
+    `INSERT INTO queue_events (id, kind, priority, title, line, blocks, orch_id, created_by, state, version,
+       answer, resolution, asks, touched_at, created_at, updated_at)
+     VALUES (?, 'question', 2, 't', 'l', '[]', 'o1', 'agent', 'resolved', 1, ?, ?, ?, 1, 1, 1)`,
+    [
+      id,
+      columns.answer === null ? null : JSON.stringify(columns.answer),
+      columns.resolution === null ? null : JSON.stringify(columns.resolution),
+      JSON.stringify(columns.asks),
+    ],
+  );
+}
+
+describe("0014_personId", () => {
+  const LEGACY = "pavlo";
+
+  test("rewrites the legacy id in answers, resolutions and Ask threads, and nothing else", () => {
+    const database = makeSqliteMemory();
+    const service = new MigrateService(makeAppContext());
+    service.migrate(database, MIGRATIONS.slice(0, 13));
+    database.run(
+      "INSERT INTO orchestrators (id, name, created_at, updated_at) VALUES ('o1', 'billing', 0, 0)",
+      [],
+    );
+    database.run(
+      "INSERT INTO events (at, type, entity, source, payload) VALUES (1, 'EventHandedBack', 'event:ev1', 't', ?)",
+      [JSON.stringify({ eventId: "ev1", by: LEGACY })],
+    );
+    const answer = { action: "answer", option: "A", text: LEGACY, by: LEGACY, at: 2 };
+    seedQueueEvent(database, "ev1", {
+      answer,
+      resolution: { by: LEGACY, reason: LEGACY, at: 3 },
+      asks: [
+        { id: "m1", from: LEGACY, to: "agent", text: "one", at: 4, deliveredAt: null },
+        { id: "m2", from: "agent", to: LEGACY, text: "two", at: 5, deliveredAt: 6 },
+        {
+          id: "m3",
+          from: "orchestrator",
+          to: "agent",
+          text: "three",
+          at: 7,
+          deliveredAt: 8,
+        },
+      ],
+    });
+    seedQueueEvent(database, "ev2", {
+      answer: { ...answer, by: "orchestrator" },
+      resolution: null,
+      asks: [],
+    });
+
+    expect(service.migrate(database, MIGRATIONS)).toEqual({
+      ok: true,
+      value: { from: 13, to: MIGRATIONS.length },
+    });
+
+    const rows = database
+      .query<{ answer: string | null; resolution: string | null; asks: string }>(
+        "SELECT answer, resolution, asks FROM queue_events ORDER BY id",
+        [],
+      )
+      .map((row) => ({
+        answer: row.answer === null ? null : JSON.parse(row.answer),
+        resolution: row.resolution === null ? null : JSON.parse(row.resolution),
+        asks: JSON.parse(row.asks),
+      }));
+    expect(rows).toEqual([
+      {
+        answer: { ...answer, by: "person" },
+        resolution: { by: "person", reason: LEGACY, at: 3 },
+        asks: [
+          {
+            id: "m1",
+            from: "person",
+            to: "agent",
+            text: "one",
+            at: 4,
+            deliveredAt: null,
+          },
+          { id: "m2", from: "agent", to: "person", text: "two", at: 5, deliveredAt: 6 },
+          {
+            id: "m3",
+            from: "orchestrator",
+            to: "agent",
+            text: "three",
+            at: 7,
+            deliveredAt: 8,
+          },
+        ],
+      },
+      { answer: { ...answer, by: "orchestrator" }, resolution: null, asks: [] },
+    ]);
+    expect(database.query<{ payload: string }>("SELECT payload FROM events", [])).toEqual(
+      [{ payload: JSON.stringify({ eventId: "ev1", by: LEGACY }) }],
+    );
+  });
+});

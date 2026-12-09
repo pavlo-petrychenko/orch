@@ -11,5 +11,6 @@
   "0010_orchestratorClosed.sql": "039402009e17d87c6d7434003fdec8c5cad1cc4eedc199db24c882e1a81f0177",
   "0011_orchestratorStartFailure.sql": "3586e8a44652e103dade5ebe21e8048d51328976904e8ad20b1c135143d3644b",
   "0012_handedBack.sql": "0b5d174f9dd2263a0afa4978034d04fa386307ea5b78e5baa04556dad782b760",
-  "0013_telegramMessages.sql": "be97f16cd61ca7e3b2f3b6b3aefcc2bc2be3e683746c82e0abe6babc0a79169e"
+  "0013_telegramMessages.sql": "be97f16cd61ca7e3b2f3b6b3aefcc2bc2be3e683746c82e0abe6babc0a79169e",
+  "0014_personId.sql": "15201a4105c51b9b2329d4d2cb95a8bb58e4fa7baebf159e37f2c215a11a5b32"
 }

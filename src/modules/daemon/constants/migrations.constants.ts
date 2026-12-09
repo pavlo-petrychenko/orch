@@ -11,6 +11,7 @@ import orchestratorClosed0010 from "@/migrations/0010_orchestratorClosed.sql" wi
 import orchestratorStartFailure0011 from "@/migrations/0011_orchestratorStartFailure.sql" with { type: "text" };
 import handedBack0012 from "@/migrations/0012_handedBack.sql" with { type: "text" };
 import telegramMessages0013 from "@/migrations/0013_telegramMessages.sql" with { type: "text" };
+import personId0014 from "@/migrations/0014_personId.sql" with { type: "text" };
 import type { Migration } from "@/modules/daemon/types/migration.typedefs.ts";
 
 /** Append only: every migration ever shipped, in order. A new file in `src/migrations/`
@@ -33,6 +34,7 @@ export const MIGRATIONS: readonly Migration[] = [
   },
   { version: 12, name: "0012_handedBack", sql: handedBack0012 },
   { version: 13, name: "0013_telegramMessages", sql: telegramMessages0013 },
+  { version: 14, name: "0014_personId", sql: personId0014 },
 ];
 
 export const META_DAEMON_STARTED_AT = "daemon_started_at";

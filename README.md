@@ -10,6 +10,65 @@ go to one queue, which you answer in the Herdr board or from Telegram.
 One binary, `orch`, is the daemon (`orchd`), the CLI, the MCP server and the hook runner.
 The daemon keeps its state in `~/.orch`; launchd keeps it running.
 
+## Screenshots
+
+**An orchestrator starts agents for you and raises only what needs your decision.**
+
+![An orchestrator starts agents for you and raises only what needs your decision.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/board.png)
+
+**One inbox for every orchestrator, sorted by how soon each item needs you.**
+
+![One inbox for every orchestrator, sorted by how soon each item needs you.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/waiting-on-me.png)
+
+**Answer an agent's question in one click, or in your own words.**
+
+![Answer an agent's question in one click, or in your own words.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/event-question.png)
+
+**Full context puts the agent's reasoning and the trade-offs of each choice in front of you.**
+
+![Full context puts the agent's reasoning and the trade-offs of each choice in front of you.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/event-question-full.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**Ask the agent before you decide; asking does not answer or close the item.**
+
+![Ask the agent before you decide; asking does not answer or close the item.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/event-question-ask.png)
+
+**Permission prompts from every agent come to one place, with the exact command.**
+
+![Permission prompts from every agent come to one place, with the exact command.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/event-permission.png)
+
+**A go/no-go shows the whole PR stack and its state before you say Go.**
+
+![A go/no-go shows the whole PR stack and its state before you say Go.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/event-go-stack.png)
+
+**An agent hands in finished work with its evidence, and you review it in place.**
+
+![An agent hands in finished work with its evidence, and you review it in place.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/event-review.png)
+
+**Triage walks you through everything that waits on you, one key per decision.**
+
+![Triage walks you through everything that waits on you, one key per decision.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/triage.png)
+
+**See what every agent of an orchestrator is doing.**
+
+![See what every agent of an orchestrator is doing.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/agents-tab.png)
+
+**Activity shows what ended; nothing there waits on you.**
+
+![Activity shows what ended; nothing there waits on you.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/activity-tab.png)
+
+**Start a new orchestrator for a workspace in one dialog.**
+
+![Start a new orchestrator for a workspace in one dialog.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/new-orchestrator.png)
+
+**Close an orchestrator and choose whether its agents keep running.**
+
+![Close an orchestrator and choose whether its agents keep running.](https://raw.githubusercontent.com/pavlo-petrychenko/orch/main/docs/screenshots/close-orchestrator.png)
+
+</details>
+
 ## Requirements
 
 - macOS (Apple silicon or Intel)

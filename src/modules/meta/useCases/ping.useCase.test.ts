@@ -18,7 +18,7 @@ test("answers with this process's version, pid, uptime and start time", async ()
     ok: true,
     value: {
       pong: true,
-      version: "0.1.0",
+      version: "0.1.1",
       protocol: 1,
       pid: FAKE_PID,
       uptimeMs: 90_000,

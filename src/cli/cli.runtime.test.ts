@@ -23,7 +23,7 @@ const REGISTRY = createRegistry(
 
 const PING_ANSWER = {
   pong: true,
-  version: "0.1.0",
+  version: "0.1.1",
   protocol: 1,
   pid: 5,
   uptimeMs: 3000,
@@ -55,7 +55,7 @@ const PING_DAEMON = (request: RpcRequest): RpcResponse => ({
   id: request.id,
   result:
     request.method === "hello"
-      ? { protocol: 1, daemonVersion: "0.1.0", pid: 5 }
+      ? { protocol: 1, daemonVersion: "0.1.1", pid: 5 }
       : PING_ANSWER,
 });
 
@@ -78,10 +78,10 @@ describe("runCli local commands", () => {
     const { ctx, client } = await setup(null);
 
     expect((await runCli(["version"], ctx, client)).lines).toEqual([
-      "orch 0.1.0 (protocol 1)",
+      "orch 0.1.1 (protocol 1)",
     ]);
     expect((await runCli(["-V"], ctx, client)).lines).toEqual([
-      "orch 0.1.0 (protocol 1)",
+      "orch 0.1.1 (protocol 1)",
     ]);
   });
 });
@@ -93,7 +93,7 @@ describe("runCli commands that go to the daemon", () => {
     const result = await runCli(["ping"], ctx, client);
 
     expect(result).toEqual({
-      lines: ["orchd 0.1.0 up 3s (pid 5, protocol 1)"],
+      lines: ["orchd 0.1.1 up 3s (pid 5, protocol 1)"],
       exitCode: 0,
       stderrMessage: null,
     });

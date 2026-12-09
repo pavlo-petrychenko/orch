@@ -75,11 +75,11 @@ describe("orch daemon and ping", () => {
     const { path } = home();
 
     const { daemon, banner } = await startDaemon(path);
-    expect(banner).toContain(`orchd 0.1.0 listening on ${joinAbs(path, "orch.sock")}`);
+    expect(banner).toContain(`orchd 0.1.1 listening on ${joinAbs(path, "orch.sock")}`);
 
     const ping = await orch(path, ["ping"]);
     expect(ping.exitCode).toBe(0);
-    expect(ping.stdout).toContain(`orchd 0.1.0 up`);
+    expect(ping.stdout).toContain(`orchd 0.1.1 up`);
     expect(ping.stdout).toContain(`pid ${daemon.pid}`);
 
     const second = await orch(path, ["daemon", "run"]);
@@ -131,7 +131,7 @@ describe("orch commands without a daemon", () => {
     const unknown = await orch(path, ["nope"]);
 
     expect(help.stdout).toContain("orch_ping");
-    expect(version.stdout).toBe("orch 0.1.0 (protocol 1)\n");
+    expect(version.stdout).toBe("orch 0.1.1 (protocol 1)\n");
     expect(unknown.exitCode).toBe(2);
   });
 });

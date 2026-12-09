@@ -32,7 +32,7 @@ test("runs until a termination signal, announces itself, then cleans up", async 
   await Bun.sleep(0);
   expect(rpcSocket.serving()).toEqual([TEST_PATHS.socket]);
   expect(stdio.stdout).toEqual([
-    `orchd 0.1.0 listening on ${TEST_PATHS.socket} (pid ${FAKE_PID})`,
+    `orchd 0.1.1 listening on ${TEST_PATHS.socket} (pid ${FAKE_PID})`,
   ]);
 
   proc.terminate("SIGTERM");

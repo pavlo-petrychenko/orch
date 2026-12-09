@@ -42,7 +42,7 @@ describe("OrchRpcClient.call", () => {
       client: "cli",
       scope: "person",
       terminalId: null,
-      version: "0.1.0",
+      version: "0.1.1",
     });
   });
 

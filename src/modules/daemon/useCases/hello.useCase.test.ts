@@ -11,7 +11,7 @@ const HELLO = {
   client: "cli",
   scope: "person",
   terminalId: null,
-  version: "0.1.0",
+  version: "0.1.1",
 } as const;
 
 test("a client on the same protocol gets the daemon's identity", async () => {
@@ -19,7 +19,7 @@ test("a client on the same protocol gets the daemon's identity", async () => {
 
   expect(result).toEqual({
     ok: true,
-    value: { protocol: PROTOCOL_VERSION, daemonVersion: "0.1.0", pid: FAKE_PID },
+    value: { protocol: PROTOCOL_VERSION, daemonVersion: "0.1.1", pid: FAKE_PID },
   });
 });
 

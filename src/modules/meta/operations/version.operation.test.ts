@@ -33,6 +33,6 @@ test("running it from the CLI prints the version", async () => {
   if (!result.ok || descriptor?.cli == null) return;
   expect(descriptor.cli.render(result.value)).toEqual({
     ok: true,
-    value: ["orch 0.1.0 (protocol 1)"],
+    value: ["orch 0.1.1 (protocol 1)"],
   });
 });

@@ -19,7 +19,7 @@ const HELLO = {
   client: "cli",
   scope: "person",
   terminalId: null,
-  version: "0.1.0",
+  version: "0.1.1",
 } as const;
 
 async function startServer(afterCall: () => void = () => undefined) {
@@ -105,8 +105,8 @@ describe("RpcServerService", () => {
     const hello = await call(client, "hello", HELLO);
     const ping = await call(client, "meta.ping", {});
 
-    expect(hello).toMatchObject({ result: { protocol: 1, daemonVersion: "0.1.0" } });
-    expect(ping).toMatchObject({ result: { pong: true, version: "0.1.0" } });
+    expect(hello).toMatchObject({ result: { protocol: 1, daemonVersion: "0.1.1" } });
+    expect(ping).toMatchObject({ result: { pong: true, version: "0.1.1" } });
   });
 
   test("a hello on another protocol is refused and opens no session", async () => {

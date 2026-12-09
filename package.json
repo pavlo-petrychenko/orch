@@ -1,6 +1,6 @@
 {
   "name": "orch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Orchestrator supervisor for Claude Code sessions: state, wakes and an event queue",
   "license": "MIT",

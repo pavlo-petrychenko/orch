@@ -6,12 +6,12 @@
 import { TextView, Input } from "gpui-base";
 import { image } from "gpui-kit";
 import { exec } from "herdr";
-import { KIND, PRIO, C, kindOf, actionsOf, imagesOf, ago, until } from "./data.js";
+import { KIND, PRIO, C, kindOf, actionsOf, imagesOf, ago, until, isPerson, personAvatar } from "./data.js";
 import { store, imagePath, isPending, pendingFor } from "./store.js";
 import {
   div, h_flex, v_flex, alpha, red, stop, icon, kindTile, chip, prioChip, kindChip, badge, button, label,
   S, set, orchById, agentById, isStale, isHandedBack, openItem, openFull, openZoom, doAction, closeComment, snooze, keep, removeNow, ask,
-  answerFree, denyWith, openAgent, showOrch, contentWidth, openPlan,
+  answerFree, denyWith, openAgent, showOrch, contentWidth, openPlan, board,
 } from "./ui.js";
 
 const MONO = "Menlo";
@@ -491,11 +491,12 @@ export function card(view, t, ev, opts = {}) {
 // ---------------------------------------------------------------- Ask
 function message(t, ev, m) {
   const o = orchById(ev.orchestratorId);
-  const w = m.from === "pavlo" ? { c: C.pink, l: "P", n: "you" }
+  const mine = isPerson(board(), m.from);
+  const w = mine ? { c: C.pink, l: personAvatar(board()), n: "you" }
     : m.from === "orchestrator" ? { c: o ? alpha(C.teal, 1) : C.grey, l: (o?.name ?? "O")[0].toUpperCase(), n: `${o?.name ?? "orchestrator"} · orchestrator` }
       : { c: C.purple, l: "A", n: agentName(ev) ?? "agent" };
-  return h_flex().gap(9).items_start().px(10).py(8).rounded(9).bg(m.from === "pavlo" ? alpha(C.pink, 0.07) : alpha(t.foreground, 0.035))
-    .child(h_flex().size(22).flex_none().rounded(11).bg(w.c).items_center().justify_center().text_size(10.5).font_bold().text_color("#ffffff").child(w.l))
+  return h_flex().gap(9).items_start().px(10).py(8).rounded(9).bg(mine ? alpha(C.pink, 0.07) : alpha(t.foreground, 0.035))
+    .child(h_flex().size(22).flex_none().rounded(11).bg(w.c).items_center().justify_center().text_size(w.l.length > 1 ? 8.5 : 10.5).font_bold().text_color("#ffffff").child(w.l))
     .child(v_flex().flex_1().min_w(0).gap(2)
       .child(h_flex().gap(6).child(div().text_size(11).font_semibold().text_color(t.muted).child(w.n)).child(div().text_size(10.5).text_color(t.dim).child(ago(m.at))))
       .child(div().text_size(12.5).line_height("18px").text_color(t.foreground).child(m.text)));
@@ -503,7 +504,7 @@ function message(t, ev, m) {
 
 export function askThread(view, t, ev, o = {}) {
   const msgs = ev.asks ?? [];
-  const waitingReply = msgs.length > 0 && msgs[msgs.length - 1].from === "pavlo";
+  const waitingReply = msgs.length > 0 && isPerson(board(), msgs[msgs.length - 1].from);
   return v_flex().gap(8)
     .child(h_flex().gap(8).items_center()
       .child(icon("message", 14, C.purple))

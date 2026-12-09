@@ -12,3 +12,4 @@ contract (fields, when they change, what a UI may rely on) is `docs/ui-contract.
 - `writtenAt` is renewed at least every 30 s (a heartbeat), so a UI can tell a quiet daemon from a dead one
 - `rev` is the event-log sequence number the snapshot reflects; it only grows
 - A snoozed event is in `queue` (state `snoozed`) but not in an orchestrator's `waiting`
+- `person` is `{id: "person", name}`: `name` is `person.name`, null at the default, so a UI never holds a name of its own

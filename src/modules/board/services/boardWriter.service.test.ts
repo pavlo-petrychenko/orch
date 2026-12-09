@@ -72,6 +72,7 @@ describe("board.json", () => {
       rev: 8,
       at: 1_700_000_000_000,
       writtenAt: 1_700_000_000_000,
+      person: { id: "person", name: null },
       locks: [],
       orchestrators: [
         {

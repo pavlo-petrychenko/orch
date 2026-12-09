@@ -22,12 +22,19 @@ reads, and acts through the CLI (`orch answer`, `allow`, `deny`, `keep`, `snooze
 |---|---|
 | `v`, `rev`, `at` | shape version, revision, build time in epoch ms |
 | `writtenAt` | when orch last wrote the file, epoch ms: at least every 30 s even when nothing changed. A UI that sees it more than 90 s old knows orchd is not running |
+| `person` | the person orch works for: `{id, name}` (see below) |
 | `orchestrators[]` | one per orchestrator that is not archived or closed, oldest first |
 | `workspaces[]` | the choices for a new orchestrator's workspace, in order, `other` last |
 | `queue[]` | every live event of every orchestrator, highest priority first, then oldest |
 | `agents[]` | every agent that is not closed, oldest first |
 | `locks[]` | every lock someone holds or waits for, in any orchestrator |
 | `activity[]` | events that ended in the last 24 h (fyi included), newest first, at most 30 |
+
+`person`: `id` is always `person`, the id that names the person wherever orch stores who
+acted: `answer.by`, `resolution.by` and the `from` / `to` of an Ask message in
+`events/<id>.json`. `name` is `person.name` from `config.toml`, or null while the config
+leaves it at the default. A UI never shows or compares a name of its own: the Herdr mod
+draws the person's avatar as the first letter of `name`, or "you" when it is null.
 
 `orchestrators[]` entry: `id`, `name`, `terminalId` (null when it has none),
 `status`, `error`, `summary`, `counts`, `workspace` and `spaceId` (null for an orchestrator orch
@@ -45,7 +52,7 @@ did not create), `model`, `tagged`, `lastAt`.
 - `counts`: `waiting` (live events that are not snoozed or handed back), `p1`, `p2`, `p3` (the same
   split), `agents`, `agentsWorking`.
 - `tagged` is `{eventId, title, at}` of the newest live, not snoozed event the
-  orchestrator raised itself (no agent), else null. The UI shows it as "@pavlo tagged you".
+  orchestrator raised itself (no agent), else null. The UI shows it as "tagged you".
 - `lastAt` is the last change seen: the orchestrator, its terminal's rest, its agents'
   states and its own events.
 

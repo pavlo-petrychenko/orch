@@ -2,7 +2,10 @@ import { z } from "zod";
 
 import { ORCHESTRATOR_STATUSES } from "@/modules/board/constants/board.constants.ts";
 import { EventSummarySchema } from "@/modules/events/index.ts";
-import { EVENT_STATES } from "@/modules/journal/constants/journal.constants.ts";
+import {
+  EVENT_STATES,
+  PERSON_ID,
+} from "@/modules/journal/constants/journal.constants.ts";
 import { AGENT_STATES } from "@/modules/journal/constants/journal.constants.ts";
 import { EventKindSchema } from "@/modules/journal/index.ts";
 
@@ -111,6 +114,13 @@ export const BoardActivitySchema = z.object({
   at: z.number().int(),
 });
 
+/** The person orch works for: `id` is how events and Ask threads name them, `name` is
+ * `person.name` from the config, or null while the config leaves it at the default. */
+export const BoardPersonSchema = z.object({
+  id: z.literal(PERSON_ID),
+  name: z.string().nullable(),
+});
+
 /** `~/.orch/ui/board.json`: everything the UI's first screen needs, in one file. */
 export const BoardSchema = z.object({
   v: z.literal(1),
@@ -118,6 +128,7 @@ export const BoardSchema = z.object({
   at: z.number().int(),
   /** When orch last wrote the file: at least every 30 s, changed or not. */
   writtenAt: z.number().int(),
+  person: BoardPersonSchema,
   orchestrators: z.array(BoardOrchestratorSchema),
   workspaces: z.array(BoardWorkspaceSchema),
   queue: z.array(BoardQueueEntrySchema),
@@ -127,6 +138,7 @@ export const BoardSchema = z.object({
 });
 
 export type Board = z.infer<typeof BoardSchema>;
+export type BoardPerson = z.infer<typeof BoardPersonSchema>;
 export type BoardWorkspace = z.infer<typeof BoardWorkspaceSchema>;
 export type BoardOrchestrator = z.infer<typeof BoardOrchestratorSchema>;
 export type BoardLock = z.infer<typeof BoardLockSchema>;

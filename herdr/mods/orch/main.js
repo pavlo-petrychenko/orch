@@ -20,7 +20,7 @@
 import { View } from "gpui-kit";
 import { InputState, Input, ScrollHandle } from "gpui-base";
 import { theme, props, nextCommand, checking, closeOverlay } from "herdr";
-import { imagesOf, actionsOf, ACTIVITY_ICON, ago, colorOf, slugify, suggestName } from "./data.js";
+import { imagesOf, actionsOf, ACTIVITY_ICON, ago, colorOf, slugify, suggestName, TAGGED_LABEL } from "./data.js";
 import { store, startLoop, touch } from "./store.js";
 import {
   div, h_flex, v_flex, alpha, red, stop, icon, badge, statusIcon, statusWord, statusColor, countPill, chip, button, label,
@@ -261,7 +261,7 @@ export default class Orch extends View {
       if (!a && !plan && o.tagged) {
         left = left.child(stop(div().id("tag-pill").ml(8).min_w(0).cursor_pointer()
           .on_click((_e, cx) => { cx.stop_propagation(); openItem(o.tagged.eventId); })
-          .child(chip(t, "@pavlo tagged you", C.orange, { h: 22, size: 11, fill: 0.18 }))));
+          .child(chip(t, TAGGED_LABEL, C.orange, { h: 22, size: 11, fill: 0.18 }))));
       }
     }
     const waitPill = stop(h_flex().id("hdr-queue").flex_none().h(30).pl(5).pr(11).gap(7).items_center().rounded(9).cursor_pointer()

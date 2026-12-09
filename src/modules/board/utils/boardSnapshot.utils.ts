@@ -1,14 +1,16 @@
-import { OTHER_WORKSPACE_ID } from "@/core/schemas/config.schema.ts";
+import { DEFAULT_PERSON, OTHER_WORKSPACE_ID } from "@/core/schemas/config.schema.ts";
 import { BOARD_VERSION } from "@/modules/board/constants/board.constants.ts";
 import type {
   Board,
   BoardAgent,
   BoardLock,
   BoardOrchestrator,
+  BoardPerson,
   BoardQueueEntry,
 } from "@/modules/board/schemas/board.schema.ts";
 import type { EventSource } from "@/modules/events/index.ts";
 import { toSummary } from "@/modules/events/index.ts";
+import { PERSON_ID } from "@/modules/journal/constants/journal.constants.ts";
 import type {
   Agent,
   Lock,
@@ -23,6 +25,8 @@ import { modelOf } from "@/modules/orchestrators/index.ts";
 export type BoardInput = {
   readonly rev: number;
   readonly at: number;
+  /** `person.name` from the config. */
+  readonly personName: string;
   readonly orchestrators: readonly Orchestrator[];
   /** The configured workspaces; `other` is added by the board. */
   readonly workspaces: readonly { id: string; label: string; path: string }[];
@@ -35,6 +39,11 @@ export type BoardInput = {
 };
 
 const IMAGE_BLOCK = "image";
+
+/** The default name is a phrase, not a name: a UI shows "you" for it instead. */
+function personOf(name: string): BoardPerson {
+  return { id: PERSON_ID, name: name === DEFAULT_PERSON ? null : name };
+}
 
 function statusOf(
   orchestrator: Orchestrator,
@@ -202,6 +211,7 @@ export function buildBoard(input: BoardInput): Board {
     rev: input.rev,
     at: input.at,
     writtenAt: input.at,
+    person: personOf(input.personName),
     orchestrators: shown.map((o) => orchestratorEntry(o, input, queue)),
     workspaces: [
       ...input.workspaces,

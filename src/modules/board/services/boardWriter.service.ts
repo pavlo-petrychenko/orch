@@ -69,6 +69,7 @@ export class BoardWriterService extends Service {
     const board = buildBoard({
       rev,
       at: now,
+      personName: this.config.person.name,
       orchestrators,
       workspaces: this.config.workspaces,
       rests,

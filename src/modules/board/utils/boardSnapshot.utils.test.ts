@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
+import { DEFAULT_PERSON } from "@/core/schemas/config.schema.ts";
 import {
   AgentRepository,
   type Orchestrator,
@@ -25,6 +26,7 @@ async function inputOf(
   return {
     rev: 5,
     at: 99,
+    personName: DEFAULT_PERSON,
     orchestrators: projections.orchestrators(),
     workspaces: [],
     rests: new Map(),
@@ -214,6 +216,16 @@ describe("the other lists", () => {
 
     expect([board.v, board.rev, board.at]).toEqual([1, 5, 99]);
   });
+
+  test("the person is named for the UI only when the config names them", async () => {
+    const input = await inputOf(makeEventsHarness());
+
+    expect(buildBoard(input).person).toEqual({ id: "person", name: null });
+    expect(buildBoard({ ...input, personName: "Ann" }).person).toEqual({
+      id: "person",
+      name: "Ann",
+    });
+  });
 });
 
 describe("what the UI needs beyond the counts", () => {
@@ -334,6 +346,7 @@ async function boardOf(harness: ReturnType<typeof makeMessagingHarness>) {
   return buildBoard({
     rev: 1,
     at: harness.clock.nowMs(),
+    personName: DEFAULT_PERSON,
     orchestrators: harness.projections.orchestrators(),
     rests: new Map(),
     agents: harness.agents.live(),

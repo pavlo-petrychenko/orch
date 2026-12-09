@@ -86,6 +86,19 @@ export const byPrio = (list) => [...list].sort((a, b) => a.priority - b.priority
 // The live queue that waits on the person: every entry but the snoozed and the answered ones (those wait on the agent).
 export const waiting = (queue) => queue.filter((e) => e.state === "open" || e.state === "stale");
 
+// The person orch works for, as board.json names them (docs/ui-contract.md): `id` marks their lines in an
+// Ask thread, `name` is the configured name or null while the config names no one. A board from an orch
+// that wrote no person reads as the neutral id with no name.
+export const personOf = (board) => board?.person ?? { id: "person", name: null };
+export const isPerson = (board, party) => party === personOf(board).id;
+// The person's avatar: the first letter of their name, or "you" while they have none.
+export function personAvatar(board) {
+  const name = personOf(board).name?.trim();
+  return name ? name[0].toUpperCase() : "you";
+}
+// The header chip of an orchestrator that raised an event itself: it asks the person directly.
+export const TAGGED_LABEL = "tagged you";
+
 // The buttons of an event: its options block (each answers with its key), else its kind's actions.
 export function actionsOf(ev) {
   const opts = (ev?.blocks ?? []).find((b) => b.type === "options");

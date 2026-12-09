@@ -7,6 +7,7 @@ const EMPTY = {
   rev: 0,
   at: 0,
   writtenAt: 0,
+  person: { id: "person", name: null },
   orchestrators: [],
   workspaces: [],
   queue: [],
@@ -41,4 +42,15 @@ test("an agent state the board does not know is refused", () => {
   };
 
   expect(BoardSchema.safeParse(board).success).toBe(false);
+});
+
+test("the person is named by the neutral id; a board with no person is refused", () => {
+  expect(
+    BoardSchema.safeParse({ ...EMPTY, person: { id: "person", name: "Ann" } }).success,
+  ).toBe(true);
+  expect(
+    BoardSchema.safeParse({ ...EMPTY, person: { id: "ann", name: "Ann" } }).success,
+  ).toBe(false);
+  const { person: _person, ...noPerson } = EMPTY;
+  expect(BoardSchema.safeParse(noPerson).success).toBe(false);
 });

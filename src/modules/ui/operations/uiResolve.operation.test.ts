@@ -23,6 +23,6 @@ test("The user closes any event, with a reason", async () => {
   expect(out).toMatchObject({
     ok: true,
     verb: "resolve",
-    value: { id, state: "resolved", by: "pavlo" },
+    value: { id, state: "resolved", by: "person" },
   });
 });

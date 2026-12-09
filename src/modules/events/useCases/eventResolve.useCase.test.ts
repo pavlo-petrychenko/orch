@@ -39,10 +39,10 @@ test("The user and the orchestrator close events too, and closing twice is not a
 
   expect(byPerson).toMatchObject({
     ok: true,
-    value: { by: "pavlo", reason: "resolved" },
+    value: { by: "person", reason: "resolved" },
   });
   expect(byOrchestrator).toMatchObject({ ok: true, value: { by: "orchestrator" } });
-  expect(again).toMatchObject({ ok: true, value: { state: "resolved", by: "pavlo" } });
+  expect(again).toMatchObject({ ok: true, value: { state: "resolved", by: "person" } });
 });
 
 test("an agent cannot close another agent's event, and a missing event is not found", async () => {

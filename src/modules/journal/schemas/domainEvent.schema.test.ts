@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 
 import {
   AnswerColumnSchema,
@@ -105,4 +105,59 @@ test("a damaged JSON column decodes to its empty value", () => {
   expect(AnswerColumnSchema.parse({ action: 1 })).toBeNull();
   expect(ResolutionColumnSchema.parse(5)).toBeNull();
   expect(AsksColumnSchema.parse({})).toEqual([]);
+});
+
+describe("the person's legacy id", () => {
+  const LEGACY = "pavlo";
+
+  test("reads as person in every logged event that names the person", () => {
+    const events = [
+      { type: "EventHandedBack", eventId: "ev1", by: LEGACY },
+      { type: "EventResolved", eventId: "ev1", by: LEGACY, reason: "done" },
+      { type: "EventExpired", eventId: "ev1", by: LEGACY, reason: "gone" },
+      {
+        type: "EventAnswered",
+        eventId: "ev1",
+        answer: { action: "answer", option: "A", text: null, by: LEGACY },
+      },
+      {
+        type: "EventAsked",
+        eventId: "ev1",
+        message: { id: "m1", from: LEGACY, to: "agent", text: "why?" },
+      },
+    ];
+
+    expect(events.map((event) => JSON.stringify(DomainEventSchema.parse(event)))).toEqual(
+      events.map((event) => JSON.stringify(event).replaceAll(`"${LEGACY}"`, '"person"')),
+    );
+  });
+
+  test("reads as person in the queue event columns, which would drop the value otherwise", () => {
+    expect(
+      AnswerColumnSchema.parse({
+        action: "answer",
+        option: "A",
+        text: null,
+        by: LEGACY,
+        at: 1,
+        deliveredAt: null,
+        via: null,
+      })?.by,
+    ).toBe("person");
+    expect(ResolutionColumnSchema.parse({ by: LEGACY, reason: "r", at: 1 })?.by).toBe(
+      "person",
+    );
+    expect(
+      AsksColumnSchema.parse([
+        { id: "m1", from: "agent", to: LEGACY, text: "x", at: 1, deliveredAt: null },
+      ]),
+    ).toMatchObject([{ from: "agent", to: "person" }]);
+  });
+
+  test("is the only other name accepted for the person", () => {
+    expect(
+      DomainEventSchema.safeParse({ type: "EventHandedBack", eventId: "ev1", by: "bob" })
+        .success,
+    ).toBe(false);
+  });
 });

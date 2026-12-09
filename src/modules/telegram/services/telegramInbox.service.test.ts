@@ -103,7 +103,7 @@ describe("a reply is the answer", () => {
     expect(applied).toBe(true);
     expect(events.byId(id)).toMatchObject({
       state: "answered",
-      answer: { by: "pavlo", text: "ideally one number for both" },
+      answer: { by: "person", text: "ideally one number for both" },
     });
     expect(telegramHttp.messages).toEqual([
       {
@@ -186,7 +186,7 @@ describe("a button answers, and the message shows it", () => {
     const applied = await inbox.apply(press(`a:${id}:B`));
 
     expect(applied).toBe(true);
-    expect(events.byId(id)?.answer).toMatchObject({ option: "B", by: "pavlo" });
+    expect(events.byId(id)?.answer).toMatchObject({ option: "B", by: "person" });
     expect(telegramHttp.acknowledged).toEqual([["cb1", "answered: B"]]);
     expect(telegramHttp.edits).toEqual([
       { messageId: PING, html: "<b>the ping</b>\n\n✓ You chose: B", keyboard: [] },
@@ -408,7 +408,7 @@ describe("a reply to something that is not an event", () => {
     expect(applied).toBe(true);
     expect(events.byId(id)).toMatchObject({
       state: "open",
-      asks: [{ from: "pavlo", to: "agent", text: "and what does it cost?" }],
+      asks: [{ from: "person", to: "agent", text: "and what does it cost?" }],
     });
     expect(telegramHttp.messages[0]).toEqual({
       chatId: String(CHAT),
@@ -445,7 +445,7 @@ describe("what is not for orch", () => {
     const applied = await fromAgentTerminal.apply(press(`a:${id}:A`));
 
     expect(applied).toBe(true);
-    expect(events.byId(id)?.answer?.by).toBe("pavlo");
+    expect(events.byId(id)?.answer?.by).toBe("person");
   });
 
   test("an update orch cannot read is skipped without a word", async () => {

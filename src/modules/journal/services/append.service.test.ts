@@ -219,7 +219,7 @@ test("a queue event is written with its timers, and a stale timer of an older ve
     {
       type: "EventAnswered",
       eventId: "ev1",
-      answer: { action: "answer", option: "A", text: null, by: "pavlo" },
+      answer: { action: "answer", option: "A", text: null, by: "person" },
     },
     "t",
   );

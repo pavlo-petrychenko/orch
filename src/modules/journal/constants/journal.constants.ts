@@ -136,10 +136,18 @@ export const PLAN_STATUSES = [
 
 export const EVENT_CREATORS = ["agent", "orchestrator", "hook", "plan_review"] as const;
 
-export const EVENT_ANSWERERS = ["pavlo", "orchestrator"] as const;
+/** The id of the person orch works for wherever it is stored: who answered, resolved or
+ * asked, and the caller role. What the person is called is `person.name` in the config. */
+export const PERSON_ID = "person";
+
+/** The id the person was stored under before it was neutral. Old log lines and
+ * projection rows still hold it; every reader maps it to `PERSON_ID`. */
+export const LEGACY_PERSON_ID = "pavlo";
+
+export const EVENT_ANSWERERS = [PERSON_ID, "orchestrator"] as const;
 
 export const EVENT_RESOLVERS = [
-  "pavlo",
+  PERSON_ID,
   "orchestrator",
   "agent",
   "hook",
@@ -151,7 +159,7 @@ export const EVENT_RESOLVERS = [
  * terminal, handed over as a Stop block reason, or returned by the permission hook. */
 export const DELIVERY_VIAS = ["wait", "typed", "stop", "hook"] as const;
 
-export const ASK_PARTIES = ["pavlo", "orchestrator", "agent"] as const;
+export const ASK_PARTIES = [PERSON_ID, "orchestrator", "agent"] as const;
 
 /** The daily Telegram digest of open P3 events lists at most this many. */
 export const MAX_DIGEST_ITEMS = 15;

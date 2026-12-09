@@ -24,7 +24,7 @@ test("The user's question goes to the agent and the event stays open", async () 
   expect(harness.events.byId(id)?.asks).toMatchObject([
     {
       id: "m1",
-      from: "pavlo",
+      from: "person",
       to: "agent",
       text: "what does B cost?",
       deliveredAt: null,
@@ -55,10 +55,10 @@ test("an orchestrator's own event, with no agent, is asked of the orchestrator",
   );
   const id = String(recordOf(created)["id"]);
 
-  const byPavlo = await harness.call("queue.ask", { id, text: "why?" }, PERSON_TERMINAL);
+  const byPerson = await harness.call("queue.ask", { id, text: "why?" }, PERSON_TERMINAL);
   const byItself = await harness.call("queue.ask", { id, text: "why?" }, ORCH_TERMINAL);
 
-  expect(byPavlo.ok ? byPavlo.value : "").toMatchObject({
+  expect(byPerson.ok ? byPerson.value : "").toMatchObject({
     note: "asked the orchestrator (m1); the event stays open",
   });
   expect(byItself.ok ? "" : byItself.error.message).toContain(

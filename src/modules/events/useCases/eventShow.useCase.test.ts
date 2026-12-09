@@ -23,7 +23,7 @@ test("show returns the whole event, who raised it, and how to answer", async () 
     priority: 1,
     orchestrator: "billing",
     agent: "lane",
-    asks: [{ id: "m1", from: "pavlo", to: "agent", text: "what does B cost?" }],
+    asks: [{ id: "m1", from: "person", to: "agent", text: "what does B cost?" }],
   });
 });
 

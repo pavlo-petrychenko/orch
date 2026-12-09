@@ -40,7 +40,7 @@ test("allow answers a permission event, with the suggestions kept for --always",
   expect(allowed).toMatchObject({ ok: true, value: { id, state: "answered" } });
   expect(harness.events.byId(id)?.answer).toMatchObject({
     action: "allow_always",
-    by: "pavlo",
+    by: "person",
   });
 });
 

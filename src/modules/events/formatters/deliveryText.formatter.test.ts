@@ -52,7 +52,7 @@ const EVENT: QueueEvent = {
 
 function answered(
   action: string,
-  fields: { option?: string; text?: string; by?: "pavlo" | "orchestrator" } = {},
+  fields: { option?: string; text?: string; by?: "person" | "orchestrator" } = {},
 ): QueueEvent {
   return {
     ...EVENT,
@@ -60,7 +60,7 @@ function answered(
       action,
       option: fields.option ?? null,
       text: fields.text ?? null,
-      by: fields.by ?? "pavlo",
+      by: fields.by ?? "person",
       at: 1,
       deliveredAt: null,
       via: null,
@@ -125,7 +125,7 @@ describe("answer delivery text", () => {
 describe("ask delivery text", () => {
   const ask: AskMessage = {
     id: "m1",
-    from: "pavlo",
+    from: "person",
     to: "agent",
     text: "why not C?\nit is cheaper",
     at: 1,

@@ -19,7 +19,7 @@ test("an answer that is already there comes back at once, and counts as delivere
   expect(recordOf(waited)).toMatchObject({
     id,
     status: "answered",
-    answer: { action: "option", option: "A", text: "use sqlite", by: "pavlo" },
+    answer: { action: "option", option: "A", text: "use sqlite", by: "person" },
     message: `orch: the user answered event ${id} ("Which database?"): chose A (SQLite): use sqlite. Carry on from there.`,
   });
   expect(harness.events.byId(id)?.answer).toMatchObject({ via: "wait" });
@@ -109,7 +109,7 @@ test("an event closed from outside ends the wait with the reason", async () => {
   const waited = await waiting;
 
   expect(recordOf(waited)).toMatchObject({ status: "resolved", state: "resolved" });
-  expect(recordOf(waited)["message"]).toContain("resolved by pavlo: answered in chat");
+  expect(recordOf(waited)["message"]).toContain("resolved by person: answered in chat");
 });
 
 test("only the raiser waits on an event", async () => {

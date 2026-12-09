@@ -82,7 +82,7 @@ const VIEW: EventView = {
   asks: [
     {
       id: "m1",
-      from: "pavlo",
+      from: "person",
       to: "agent",
       text: "why not C?",
       at: NOW,
@@ -139,7 +139,7 @@ test("golden: every block type reads as text, with the ask thread and the way to
     "images are in /h/images",
     "",
     "Ask thread:",
-    "  pavlo > agent: why not C?",
+    "  person > agent: why not C?",
     "",
     "answer with: orch answer ev_abc A|B|text",
   ]);
@@ -156,7 +156,7 @@ test("an answered and finished event shows who answered, how it arrived and how 
       action: "option",
       option: "A",
       text: "go ahead",
-      by: "pavlo",
+      by: "person",
       at: NOW,
       deliveredAt: NOW,
       via: "wait",
@@ -171,7 +171,7 @@ test("an answered and finished event shows who answered, how it arrived and how 
     "",
     "pick",
     "",
-    "Answer (pavlo): option A: go ahead - delivered by wait",
+    "Answer (person): option A: go ahead - delivered by wait",
     "",
     "resolved by agent: answer delivered (wait)",
   ]);

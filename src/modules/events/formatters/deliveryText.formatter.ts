@@ -3,8 +3,8 @@ import { optionsOf } from "@/modules/events/utils/blockRules.utils.ts";
 import { blocksOf } from "@/modules/events/utils/eventView.utils.ts";
 import type { AskMessage, QueueEvent } from "@/modules/journal/index.ts";
 
-function who(by: "pavlo" | "orchestrator" | "agent", person: PersonConfig): string {
-  if (by === "pavlo") return person.name;
+function who(by: "person" | "orchestrator" | "agent", person: PersonConfig): string {
+  if (by === "person") return person.name;
   return by === "orchestrator" ? "your orchestrator" : "the agent";
 }
 
@@ -47,7 +47,7 @@ export function handedBackNext(person: PersonConfig): string {
 /** The line typed into an agent's terminal, or handed over at its Stop, when an
  * answer reaches it. One line: a newline would submit half a message. */
 export function formatAnswerDelivery(event: QueueEvent, person: PersonConfig): string {
-  const by = who(event.answer === null ? "pavlo" : event.answer.by, person);
+  const by = who(event.answer === null ? "person" : event.answer.by, person);
   const said = `orch: ${by} answered event ${event.id} ("${oneLine(event.title)}"): ${answerWords(event)}.`;
   return event.answer?.keepOpen === true
     ? `${said} This is work for you, not the final answer. ${handedBackNext(person)}`
@@ -63,7 +63,7 @@ export function formatAskDelivery(
   person: PersonConfig,
 ): string {
   const after =
-    event.state === "handed_back" && ask.from === "pavlo"
+    event.state === "handed_back" && ask.from === "person"
       ? `${person.nameAtStart} says this needs work first. ${handedBackNext(person)}`
       : "The event stays open.";
   return `orch: ${who(ask.from, person)} asks on event ${event.id} ("${oneLine(event.title)}"): ${oneLine(ask.text)} Reply by calling orch_event_ask_reply {"id": "${event.id}", "text": "..."}, or run in Bash: ${command} ask-reply ${event.id} "..." ${after}`;

@@ -123,7 +123,7 @@ function ask(harness: ReturnType<typeof setup>, from: "agent" | "orchestrator"):
       message: {
         id: "m1",
         from,
-        to: "pavlo",
+        to: "person",
         text: "I checked both.\nOne is enough.",
       },
     },
@@ -390,7 +390,7 @@ describe("TelegramChannelService", () => {
         {
           type: "EventAnswered",
           eventId: "ev1",
-          answer: { action: "answer", option: "A", text: null, by: "pavlo" },
+          answer: { action: "answer", option: "A", text: null, by: "person" },
         },
         "t",
       );
@@ -572,7 +572,7 @@ describe("the P1 timer, from the event to the message", () => {
     expect(telegramHttp.messages[2]?.replyTo).toBe(50);
     expect(events.byId(id)).toMatchObject({
       state: "answered",
-      answer: { text: "take the first", by: "pavlo" },
+      answer: { text: "take the first", by: "person" },
     });
   });
 

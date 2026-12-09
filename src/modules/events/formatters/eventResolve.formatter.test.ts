@@ -19,8 +19,8 @@ test("golden: the resolved line names who and why", () => {
     formatEventResolve({
       id: "ev_1",
       state: "resolved",
-      by: "pavlo",
+      by: "person",
       reason: "done by hand",
     }),
-  ).toEqual(["ev_1 resolved by pavlo: done by hand"]);
+  ).toEqual(["ev_1 resolved by person: done by hand"]);
 });

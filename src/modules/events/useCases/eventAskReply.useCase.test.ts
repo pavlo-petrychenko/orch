@@ -22,8 +22,8 @@ test("the agent's reply goes on the thread, addressed to the user, and the event
   expect(harness.events.byId(id)).toMatchObject({
     state: "open",
     asks: [
-      { id: "m1", from: "pavlo", to: "agent" },
-      { id: "m2", from: "agent", to: "pavlo", text: "one more service, about 20 MB" },
+      { id: "m1", from: "person", to: "agent" },
+      { id: "m2", from: "agent", to: "person", text: "one more service, about 20 MB" },
     ],
   });
 });

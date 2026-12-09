@@ -471,7 +471,7 @@ function asked(
   if (isFinalEvent(found) || found.asks.some((ask) => ask.id === event.message.id)) {
     return NOTHING(state);
   }
-  const toPerson = event.message.to === "pavlo";
+  const toPerson = event.message.to === "person";
   const message = { ...event.message, at: now, deliveredAt: toPerson ? now : null };
   const next = { ...found, asks: [...found.asks, message] };
   const row = toPerson

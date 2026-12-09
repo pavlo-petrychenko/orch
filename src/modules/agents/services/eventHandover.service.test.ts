@@ -53,7 +53,7 @@ describe("a terminal that is adopted again", () => {
     expect(events.byId(open)).toMatchObject({
       agentId: next,
       state: "open",
-      asks: [{ id: "m1", from: "pavlo", to: "agent", text: "what does B cost?" }],
+      asks: [{ id: "m1", from: "person", to: "agent", text: "what does B cost?" }],
     });
     expect(events.byId(answered)).toMatchObject({ agentId: next, state: "answered" });
     expect(events.byId(done)?.agentId).toBe(AGENT_ID);
@@ -157,7 +157,7 @@ describe("an agent that left and was not adopted again", () => {
     });
     expect(new QueueEventRepository(h.ctx).byId(open)?.asks.at(-1)).toMatchObject({
       from: "orchestrator",
-      to: "pavlo",
+      to: "person",
     });
   });
 

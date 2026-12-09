@@ -76,7 +76,7 @@ test("an event handed back too long wakes its orchestrator once for that version
       dedupeKey: null,
       permission: null,
     },
-    { type: "EventHandedBack", eventId: "ev1", by: "pavlo" },
+    { type: "EventHandedBack", eventId: "ev1", by: "person" },
     { type: "EventHandBackDue", eventId: "ev1" },
     { type: "EventHandBackDue", eventId: "ev1" },
   ];
@@ -113,7 +113,7 @@ test("a hand-back wake for an event that was asked again raises nothing", () => 
       dedupeKey: null,
       permission: null,
     },
-    { type: "EventHandedBack", eventId: "ev1", by: "pavlo" },
+    { type: "EventHandedBack", eventId: "ev1", by: "person" },
     {
       type: "EventUpdated",
       eventId: "ev1",

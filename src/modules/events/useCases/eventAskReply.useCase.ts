@@ -25,7 +25,7 @@ export class EventAskReplyUseCase extends UseCase<
     if (!raiser.ok) return raiser;
     const owned = this.events.askable(raiser.value, input.id);
     if (!owned.ok) return owned;
-    if (owned.value.asks.every((ask) => ask.to === "pavlo")) {
+    if (owned.value.asks.every((ask) => ask.to === "person")) {
       return err({
         code: "conflict",
         message: `nobody asked anything on event ${input.id}; there is nothing to reply to`,
@@ -36,7 +36,7 @@ export class EventAskReplyUseCase extends UseCase<
     const refusal = working ? this.events.handBackRefusal(event) : null;
     if (refusal !== null) return err(refusal);
     const from = raiser.value.agentId === null ? "orchestrator" : "agent";
-    const asked = this.events.ask(event, from, "pavlo", input.text);
+    const asked = this.events.ask(event, from, "person", input.text);
     if (!asked.ok) return asked;
     if (!working) {
       return ok({

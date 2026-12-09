@@ -12,12 +12,27 @@ import {
   EVENT_KINDS,
   EVENT_RESOLVERS,
   EVENT_STATES,
+  LEGACY_PERSON_ID,
   MESSAGE_ROUTES,
+  PERSON_ID,
   PLAN_STATUSES,
 } from "@/modules/journal/constants/journal.constants.ts";
 
 const id = z.string().min(1);
 const at = z.number().int().nonnegative();
+
+/** One of `parties`, where the person's legacy id reads as `PERSON_ID`: the log is never
+ * rewritten, so its old lines keep the id the person had when they were written. */
+function partyOf<const T extends readonly [string, ...string[]]>(parties: T) {
+  return z.preprocess(
+    (value) => (value === LEGACY_PERSON_ID ? PERSON_ID : value),
+    z.enum(parties),
+  );
+}
+
+const answerer = partyOf(EVENT_ANSWERERS);
+const resolver = partyOf(EVENT_RESOLVERS);
+const askParty = partyOf(ASK_PARTIES);
 
 /** One observation about an agent: a hook, a declaration it made, or something the
  * daemon found (a stalled tool, a lost terminal). The agent reducer decides what each
@@ -158,15 +173,15 @@ export const EventAnswerInputSchema = z.strictObject({
   action: id,
   option: z.string().nullable(),
   text: z.string().nullable(),
-  by: z.enum(EVENT_ANSWERERS),
+  by: answerer,
   /** Absent in log lines written before an answer could keep the event open. */
   keepOpen: z.boolean().optional(),
 });
 
 export const AskMessageInputSchema = z.strictObject({
   id,
-  from: z.enum(ASK_PARTIES),
-  to: z.enum(ASK_PARTIES),
+  from: askParty,
+  to: askParty,
   text: z.string().min(1),
 });
 
@@ -205,7 +220,7 @@ export const AnswerColumnSchema = EventAnswerInputSchema.extend({
   .catch(null);
 
 export const ResolutionColumnSchema = z
-  .strictObject({ by: z.enum(EVENT_RESOLVERS), reason: z.string(), at })
+  .strictObject({ by: resolver, reason: z.string(), at })
   .nullable()
   .catch(null);
 
@@ -376,7 +391,7 @@ export const DomainEventSchema = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("EventResolved"),
     eventId,
-    by: z.enum(EVENT_RESOLVERS),
+    by: resolver,
     reason: z.string(),
     /** The plan's new status, when the event is a plan and plan review decided it. */
     plan: PlanRefSchema.nullable().optional(),
@@ -384,7 +399,7 @@ export const DomainEventSchema = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("EventExpired"),
     eventId,
-    by: z.enum(EVENT_RESOLVERS),
+    by: resolver,
     reason: z.string(),
   }),
   z.strictObject({ type: z.literal("EventSnoozed"), eventId, until: at }),
@@ -404,7 +419,7 @@ export const DomainEventSchema = z.discriminatedUnion("type", [
   z.strictObject({
     type: z.literal("EventHandedBack"),
     eventId,
-    by: z.enum(ASK_PARTIES),
+    by: askParty,
   }),
   /** An event sat handed back for `events.handed_back_wake_h`: its orchestrator hears. */
   z.strictObject({ type: z.literal("EventHandBackDue"), eventId }),

@@ -58,7 +58,7 @@ export type PlanReopen = Omit<
 >;
 
 export type Caller =
-  | { readonly role: "pavlo" }
+  | { readonly role: "person" }
   | {
       readonly role: "orchestrator";
       readonly orchestratorId: string;
@@ -79,7 +79,7 @@ export type Raised = { readonly event: QueueEvent; readonly deduped: boolean };
 export type AgentRest = "working" | "turn_ended";
 
 /** Who answers: the person from a plain terminal, or an orchestrator speaking for them. */
-export type Answerer = "pavlo" | "orchestrator";
+export type Answerer = "person" | "orchestrator";
 
 type AnswerOf = Extract<DomainEvent, { type: "EventAnswered" }>["answer"];
 
@@ -103,7 +103,7 @@ export class EventsService extends Service {
   caller(): Caller {
     const terminalId = this.ctx.caller.terminalId;
     const owner = terminalId === null ? null : this.ownership.ownerOf(terminalId);
-    if (terminalId === null || owner === null) return { role: "pavlo" };
+    if (terminalId === null || owner === null) return { role: "person" };
     if (owner.role === "agent") {
       return {
         role: "agent",
@@ -143,7 +143,7 @@ export class EventsService extends Service {
         message: `${tool} is for the user and their orchestrator; agents raise events and wait for the answer`,
       });
     }
-    return ok(owner === null ? "pavlo" : "orchestrator");
+    return ok(owner === null ? "person" : "orchestrator");
   }
 
   /** The event, for a caller on the person's side of it: the person, or the orchestrator it
@@ -316,7 +316,7 @@ export class EventsService extends Service {
    * is asked again (`update`) or resolved. */
   handBack(
     event: QueueEvent,
-    by: "pavlo" | "orchestrator" | "agent",
+    by: "person" | "orchestrator" | "agent",
   ): Result<QueueEvent, OperationError> {
     const refusal = this.handBackRefusal(event);
     if (refusal !== null) return err(refusal);
@@ -335,7 +335,7 @@ export class EventsService extends Service {
    * answered. */
   resolve(
     event: QueueEvent,
-    by: "pavlo" | "orchestrator" | "agent" | "hook" | "plan_review",
+    by: "person" | "orchestrator" | "agent" | "hook" | "plan_review",
     reason: string,
     plan: QueueEvent["plan"] = null,
     restsAs?: AgentRest,
@@ -408,8 +408,8 @@ export class EventsService extends Service {
 
   ask(
     event: QueueEvent,
-    from: "pavlo" | "orchestrator" | "agent",
-    to: "pavlo" | "orchestrator" | "agent",
+    from: "person" | "orchestrator" | "agent",
+    to: "person" | "orchestrator" | "agent",
     text: string,
   ): Result<{ event: QueueEvent; askId: string }, OperationError> {
     if (isFinalEvent(event)) return this.settled(event);

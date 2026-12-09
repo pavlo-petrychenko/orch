@@ -8,7 +8,7 @@ event; the root reducer turns it into new entity versions plus effects.
 - `entities/` - orchestrator, agent, wake, wake chain, terminal rest; each has a `version`
   (an agent's grows only when it enters a state)
 - Events are never edited: a field added later (`AgentAdopted.startsAs`) has a schema default
-  that reads old log lines as before
+  that reads old log lines as before; the person's legacy id reads as `PERSON_ID`
 - `reducers/agent` - the agent state machine: `nextAgent(agent, signal)`, one deadline
   timer per state entered, the wake at the deadline; `spawning` (orch waits for the
   worktree, then SessionStart) and the final `released` / `closed` have no wake of their own;

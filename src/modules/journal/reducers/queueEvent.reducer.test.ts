@@ -82,7 +82,7 @@ function due(result: ReduceResult): Record<string, number> {
   );
 }
 
-const ANSWER = { action: "answer", option: "A", text: null, by: "pavlo" } as const;
+const ANSWER = { action: "answer", option: "A", text: null, by: "person" } as const;
 const answered = (at: number): Step => [
   { type: "EventAnswered", eventId: "ev1", answer: ANSWER },
   at,
@@ -251,7 +251,7 @@ describe("answer and delivery", () => {
     ]);
 
     expect(event.state).toBe("resolved");
-    expect(event.resolution).toEqual({ by: "pavlo", reason: "got it", at: T + 1 });
+    expect(event.resolution).toEqual({ by: "person", reason: "got it", at: T + 1 });
     expect(rows(last)).toEqual([]);
   });
 
@@ -409,7 +409,7 @@ describe("resolve and expire", () => {
     ]);
     const resolved = reduceQueueEvent(
       first.state,
-      { type: "EventResolved", eventId: "ev1", by: "pavlo", reason: "y" },
+      { type: "EventResolved", eventId: "ev1", by: "person", reason: "y" },
       T + 2,
       timings,
     );
@@ -685,7 +685,7 @@ describe("ask thread", () => {
   const toAgent: QueueDomainEvent = {
     type: "EventAsked",
     eventId: "ev1",
-    message: { id: "m1", from: "pavlo", to: "agent", text: "why not B?" },
+    message: { id: "m1", from: "person", to: "agent", text: "why not B?" },
   };
 
   test("a question to the agent is stored and queued for delivery, without moving the event", () => {
@@ -697,7 +697,7 @@ describe("ask thread", () => {
     expect(event.asks).toEqual([
       {
         id: "m1",
-        from: "pavlo",
+        from: "person",
         to: "agent",
         text: "why not B?",
         at: T + MINUTE,
@@ -725,7 +725,7 @@ describe("ask thread", () => {
         {
           type: "EventAsked",
           eventId: "ev1",
-          message: { id: "m2", from: "agent", to: "pavlo", text: "B breaks CI" },
+          message: { id: "m2", from: "agent", to: "person", text: "B breaks CI" },
         },
         T + 2 * MINUTE,
       ],
@@ -1000,7 +1000,7 @@ const deliveredAt = (at: number): Step => [
   at,
 ];
 const handBack = (at: number): Step => [
-  { type: "EventHandedBack", eventId: "ev1", by: "pavlo" },
+  { type: "EventHandedBack", eventId: "ev1", by: "person" },
   at,
 ];
 
@@ -1067,7 +1067,7 @@ describe("handed back", () => {
   test("a hand back on an answered or final event changes nothing", () => {
     const ends: readonly Step[] = [
       answered(T + 1),
-      [{ type: "EventResolved", eventId: "ev1", by: "pavlo", reason: "done" }, T + 1],
+      [{ type: "EventResolved", eventId: "ev1", by: "person", reason: "done" }, T + 1],
     ];
     for (const end of ends) {
       const before = run([[created(), T], end]);

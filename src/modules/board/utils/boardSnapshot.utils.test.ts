@@ -222,16 +222,16 @@ describe("what the UI needs beyond the counts", () => {
     await harness.raise({ title: "From the agent" });
     await harness.call(
       "events.create",
-      { kind: "general", title: "@pavlo look", blocks: [{ type: "text", text: "hi" }] },
+      { kind: "general", title: "@person look", blocks: [{ type: "text", text: "hi" }] },
       ORCH_TERMINAL,
     );
 
     const board = buildBoard(await inputOf(harness));
-    const tagged = board.queue.find((entry) => entry.title === "@pavlo look");
+    const tagged = board.queue.find((entry) => entry.title === "@person look");
 
     expect(board.orchestrators[0]?.tagged).toEqual({
       eventId: tagged?.id ?? "",
-      title: "@pavlo look",
+      title: "@person look",
       at: 1_700_000_000_000,
     });
     expect(tagged?.agentId).toBeNull();

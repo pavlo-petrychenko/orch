@@ -22,10 +22,10 @@ afterEach(() => {
   for (const temp of temps.splice(0)) temp.remove();
 });
 
-const PAVLO_KEYS = `{ "global": { "cmd-q": "app.quit" }, "layout:main-flat": { "cmd-w": "viewbar.close" } }`;
+const USER_KEYS = `{ "global": { "cmd-q": "app.quit" }, "layout:main-flat": { "cmd-w": "viewbar.close" } }`;
 
 /** A temp Herdr home with the user's own keys, mod and layout, and a temp ORCH_HOME. */
-function setup(keys: string | null = PAVLO_KEYS) {
+function setup(keys: string | null = USER_KEYS) {
   const temp = createTempDir("oui");
   temps.push(temp);
   const herdr = joinAbs(temp.path, "herdr");
@@ -83,7 +83,7 @@ test("remove takes out exactly what install wrote and gives back the user's keys
   expect(existsSync(joinAbs(herdr, "mods/orch"))).toBe(false);
   expect(existsSync(joinAbs(herdr, "layouts/orch.json"))).toBe(false);
   expect(existsSync(joinAbs(herdr, "data/orch-img"))).toBe(false);
-  expect(read("keys.json")).toBe(PAVLO_KEYS);
+  expect(read("keys.json")).toBe(USER_KEYS);
   expect(read("mods/other/main.js")).toBe("mine");
   expect(read("layouts/main-flat.json")).toBe("{}");
   expect(existsSync(joinAbs(ctx.paths.home, "ui-install.json"))).toBe(false);
@@ -135,7 +135,7 @@ test("a name or key that is not orch's is refused before anything is written", a
   expect(clash).toMatchObject({ ok: false, error: { code: "conflict" } });
   expect(existsSync(joinAbs(taken.herdr, "mods/orch"))).toBe(false);
   expect(exists).toMatchObject({ ok: false, error: { code: "conflict" } });
-  expect(folder.read("keys.json")).toBe(PAVLO_KEYS);
+  expect(folder.read("keys.json")).toBe(USER_KEYS);
 });
 
 test("a second install asks for --remove first; a relative home is refused", async () => {

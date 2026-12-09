@@ -64,7 +64,7 @@ function summaryOf(
 
 /** A snoozed event waits later, and a handed-back one waits on its agent or orchestrator:
  * neither counts as waiting on the person. */
-function waitsOnPavlo(event: QueueEvent): boolean {
+function waitsOnPerson(event: QueueEvent): boolean {
   return event.state !== "snoozed" && event.state !== "handed_back";
 }
 
@@ -106,7 +106,7 @@ function orchestratorEntry(
   queue: readonly BoardQueueEntry[],
 ): BoardOrchestrator {
   const own = input.live.filter(
-    (event) => event.orchestratorId === orchestrator.id && waitsOnPavlo(event),
+    (event) => event.orchestratorId === orchestrator.id && waitsOnPerson(event),
   );
   const agents = input.agents.filter((agent) => agent.orchestratorId === orchestrator.id);
   const rest =
@@ -220,7 +220,7 @@ export function buildBoard(input: BoardInput): Board {
       deadlineAt: agent.deadlineAt,
       line: agent.line,
       waiting: input.live.filter(
-        (event) => event.agentId === agent.id && waitsOnPavlo(event),
+        (event) => event.agentId === agent.id && waitsOnPerson(event),
       ).length,
       personActive: isPersonActive(agent, input.at),
       personActiveUntil: agent.personActiveUntil,

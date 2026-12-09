@@ -58,8 +58,8 @@ describe("who is calling", () => {
       orchestratorId: "or-1",
       terminalId: ORCH_TERMINAL,
     });
-    expect(serviceAs(harness, "t-unknown").caller()).toEqual({ role: "pavlo" });
-    expect(serviceAs(harness, PERSON_TERMINAL).caller()).toEqual({ role: "pavlo" });
+    expect(serviceAs(harness, "t-unknown").caller()).toEqual({ role: "person" });
+    expect(serviceAs(harness, PERSON_TERMINAL).caller()).toEqual({ role: "person" });
   });
 
   test("an agent may close only its own events, the user any, an orchestrator its own agents'", async () => {
@@ -112,9 +112,9 @@ describe("two events held the agent", () => {
     const second = await harness.raise({ dedupeKey: "b" });
     const service = serviceAs(harness, PERSON_TERMINAL);
 
-    service.resolve(harness.events.byId(first)!, "pavlo", "done");
+    service.resolve(harness.events.byId(first)!, "person", "done");
     const afterFirst = harness.agentState();
-    service.resolve(harness.events.byId(second)!, "pavlo", "done");
+    service.resolve(harness.events.byId(second)!, "person", "done");
 
     expect(afterFirst).toBe("waiting_person");
     expect(harness.agentState()).toBe("working");
@@ -132,7 +132,7 @@ describe("two events held the agent", () => {
 
     serviceAs(harness, PERSON_TERMINAL).resolve(
       harness.events.byId(question)!,
-      "pavlo",
+      "person",
       "x",
     );
 
@@ -243,9 +243,9 @@ describe("an Ask on the event of an agent that is gone", () => {
 
     expect(reply).toMatchObject({ ok: true, value: { id, askId: "m2" } });
     expect(events.byId(id)?.asks.map((ask) => `${ask.from}>${ask.to}`)).toEqual([
-      "pavlo>agent",
-      "orchestrator>pavlo",
-      "pavlo>agent",
+      "person>agent",
+      "orchestrator>person",
+      "person>agent",
     ]);
     expect(askWakes(h)).toHaveLength(2);
   });

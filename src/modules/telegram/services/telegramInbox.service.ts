@@ -49,7 +49,7 @@ const ASK_OPERATION = "queue.ask";
 
 /** The person's own caller: no terminal, so orch reads it as the person at a plain shell,
  * whatever terminal the daemon itself was started from. */
-const PAVLO: CallerIdentity = { scope: "person", terminalId: null };
+const PERSON_CALLER: CallerIdentity = { scope: "person", terminalId: null };
 
 const KEEP_OPEN_KEYBOARD: TelegramKeyboard = [
   [{ text: KEEP_OPEN_LABEL, callbackData: KEEP_OPEN_CALLBACK }],
@@ -258,8 +258,8 @@ export class TelegramInboxService extends Service {
     input: Record<string, JsonValue>,
   ): Promise<Result<unknown, OperationError>> {
     return this.ctx.registry.invokeOperation(
-      { ...this.ctx, caller: PAVLO },
-      { name, input, caller: PAVLO.scope, surface: "rpc" },
+      { ...this.ctx, caller: PERSON_CALLER },
+      { name, input, caller: PERSON_CALLER.scope, surface: "rpc" },
     );
   }
 

@@ -31,7 +31,9 @@ const EVENT: QueueEvent = {
   staleRemoveAt: null,
   answer: null,
   resolution: null,
-  asks: [{ id: "m1", from: "pavlo", to: "agent", text: "why", at: 5, deliveredAt: null }],
+  asks: [
+    { id: "m1", from: "person", to: "agent", text: "why", at: 5, deliveredAt: null },
+  ],
   pings: 1,
   lastPingAt: 4,
   touchedAt: 3,

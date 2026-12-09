@@ -25,7 +25,7 @@ test("The user's option answers the question, leaves the agent's hold and queues
     action: "option",
     option: "A",
     text: "use sqlite",
-    by: "pavlo",
+    by: "person",
   });
   expect(harness.agentState()).toBe("working");
   const rows = harness.database.query<{ channel: string; target: string }>(

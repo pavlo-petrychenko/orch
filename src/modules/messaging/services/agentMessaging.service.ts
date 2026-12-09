@@ -58,7 +58,7 @@ export class AgentMessagingService extends Service {
   sender(tool: string): Result<Party, OperationError> {
     const caller = this.events.caller();
     const terminalId = this.ctx.caller.terminalId;
-    if (caller.role === "pavlo") {
+    if (caller.role === "person") {
       return err({
         code: "forbidden",
         message: `${tool} is for agents and orchestrators orch supervises; terminal ${terminalId ?? "(none)"} is not one`,
